@@ -38,48 +38,50 @@ function initCustomCursor() {
     const cursor = document.getElementById('custom-cursor');
     if (!cursor) return;
 
-    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches;
     if (isTouchDevice) {
         cursor.style.display = 'none';
         return;
     }
 
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let prevMouseX = 0, prevMouseY = 0;
-    
+    let mouseX = -999, mouseY = -999;
+    let cursorX = -999, cursorY = -999;
+    let prevMouseX = -999, prevMouseY = -999;
     let currentScale = 1.0;
     let isHovered = false;
-
-    window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-    });
+    let rafId = null;
 
     function animateCursor() {
-        cursorX += (mouseX - cursorX) * 0.2;
-        cursorY += (mouseY - cursorY) * 0.2;
+        cursorX += (mouseX - cursorX) * 0.22;
+        cursorY += (mouseY - cursorY) * 0.22;
 
         const dx = mouseX - prevMouseX;
         const dy = mouseY - prevMouseY;
         const dist = Math.sqrt(dx * dx + dy * dy);
-
         prevMouseX = mouseX;
         prevMouseY = mouseY;
 
-        const targetScale = isHovered 
-            ? 1.4 
-            : Math.max(0.35, 1.0 - (dist / 35.0));
-
+        const targetScale = isHovered ? 1.4 : Math.max(0.35, 1.0 - (dist / 35.0));
         currentScale += (targetScale - currentScale) * 0.15;
 
         cursor.style.left = `${cursorX}px`;
         cursor.style.top = `${cursorY}px`;
         cursor.style.transform = `translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
 
-        requestAnimationFrame(animateCursor);
+        if (Math.abs(mouseX - cursorX) > 0.2 || Math.abs(mouseY - cursorY) > 0.2 || Math.abs(targetScale - currentScale) > 0.01) {
+            rafId = requestAnimationFrame(animateCursor);
+        } else {
+            rafId = null;
+        }
     }
-    animateCursor();
+
+    window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!rafId) {
+            rafId = requestAnimationFrame(animateCursor);
+        }
+    }, { passive: true });
 
     const interactiveElements = document.querySelectorAll('a, button, .acid-tag, .editorial-item, .slide-dot, .pop-tag');
     interactiveElements.forEach(el => {
@@ -272,7 +274,12 @@ function initPortfolioTabsAndModal() {
         }
 
         if (modalImg) {
+            modalImg.alt = data.title || 'Project Preview';
             if (data.img) {
+                modalImg.style.opacity = '0';
+                modalImg.style.transition = 'opacity 0.2s ease';
+                modalImg.onload = () => { modalImg.style.opacity = '1'; };
+                modalImg.src = '';
                 modalImg.src = data.img;
                 modalImg.style.display = '';
             } else {
@@ -301,6 +308,34 @@ function initPortfolioTabsAndModal() {
 
         if (modalLinksWrapper) {
             modalLinksWrapper.innerHTML = '';
+            if (data.portfolioUrl) {
+                let linkLabel = 'Official Link ↗';
+                if (data.portfolioUrl.includes('instagram.com')) {
+                    linkLabel = 'Instagram 전시 소식 ↗';
+                } else if (data.portfolioUrl.includes('kmjournal')) {
+                    linkLabel = 'KMJ 언론 보도 ↗';
+                } else if (data.portfolioUrl.includes('myportfolio')) {
+                    linkLabel = 'Adobe Portfolio ↗';
+                }
+                const linkBtn = document.createElement('a');
+                linkBtn.href = data.portfolioUrl;
+                linkBtn.target = '_blank';
+                linkBtn.rel = 'noopener noreferrer';
+                linkBtn.className = 'px-3.5 py-1.5 bg-white text-black font-mono text-xs font-bold rounded hover:bg-neutral-200 transition-colors inline-flex items-center gap-1.5 shadow-md cursor-pointer';
+                linkBtn.innerHTML = `<span>${linkLabel}</span>`;
+                modalLinksWrapper.appendChild(linkBtn);
+            }
+            if (data.youtubeLinks && data.youtubeLinks.length > 0) {
+                data.youtubeLinks.forEach(yt => {
+                    const ytBtn = document.createElement('a');
+                    ytBtn.href = yt.url;
+                    ytBtn.target = '_blank';
+                    ytBtn.rel = 'noopener noreferrer';
+                    ytBtn.className = 'px-3.5 py-1.5 bg-surface-2 border border-hairline hover:border-white text-white font-mono text-xs rounded transition-colors inline-flex items-center gap-1.5 cursor-pointer';
+                    ytBtn.innerHTML = `<span>${yt.label || 'Watch Video ↗'}</span>`;
+                    modalLinksWrapper.appendChild(ytBtn);
+                });
+            }
         }
 
         const modalCategory = document.getElementById('modal-category');
@@ -379,7 +414,7 @@ function initPortfolioTabsAndModal() {
                             }
                         });
                     } else {
-                        mediaDiv.innerHTML = `<img src="${mediaSrc}" class="w-full h-full object-cover group-hover/still:scale-105 transition-transform duration-300">`;
+                        mediaDiv.innerHTML = `<img src="${mediaSrc}" alt="${data.title || 'Project'} still" loading="lazy" class="w-full h-full object-cover group-hover/still:scale-105 transition-transform duration-300">`;
                     }
                     modalGalleryGrid.appendChild(mediaDiv);
                 });
@@ -387,6 +422,7 @@ function initPortfolioTabsAndModal() {
         }
 
         modal.classList.add('open');
+        document.body.classList.add('modal-open');
         if (updateUrl) {
             history.pushState({ project: key }, '', `#project/${key}`);
         }
@@ -424,6 +460,7 @@ function initPortfolioTabsAndModal() {
     const closeModal = (updateUrl = true) => {
         if (!modal) return;
         modal.classList.remove('open');
+        document.body.classList.remove('modal-open');
         currentOpenedProjectKey = null;
         if (modalIframe) {
             modalIframe.src = '';
@@ -476,9 +513,11 @@ function initPortfolioTabsAndModal() {
     // Floating Mouse-following Circular Lens Portal Handler
     const floatingPreview = document.getElementById('floating-project-preview');
     const floatingImg = document.getElementById('floating-preview-img');
+    const isTouchPreview = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches;
 
     let previewX = 0, previewY = 0;
     let targetX = 0, targetY = 0;
+    let previewRafId = null;
 
     function updatePreviewPos() {
         previewX += (targetX - previewX) * 0.3;
@@ -487,25 +526,35 @@ function initPortfolioTabsAndModal() {
             floatingPreview.style.left = previewX + 'px';
             floatingPreview.style.top = previewY + 'px';
         }
-        requestAnimationFrame(updatePreviewPos);
+        if (floatingPreview && floatingPreview.classList.contains('active')) {
+            previewRafId = requestAnimationFrame(updatePreviewPos);
+        } else {
+            previewRafId = null;
+        }
     }
-    requestAnimationFrame(updatePreviewPos);
 
-    window.addEventListener('mousemove', (e) => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-    });
+    if (!isTouchPreview) {
+        window.addEventListener('mousemove', (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+        }, { passive: true });
+    }
 
     items.forEach(item => {
+        if (isTouchPreview) return;
         item.addEventListener('mouseenter', () => {
             const key = item.getAttribute('data-project');
             const data = projectDataMap[key];
-            if (data && data.img) {
+            const previewSrc = item.getAttribute('data-preview') || (data && data.img);
+            if (previewSrc) {
                 if (floatingImg) {
-                    floatingImg.src = data.img;
+                    floatingImg.src = previewSrc;
                 }
                 if (floatingPreview) {
                     floatingPreview.classList.add('active');
+                    if (!previewRafId) {
+                        previewRafId = requestAnimationFrame(updatePreviewPos);
+                    }
                 }
             } else {
                 if (floatingPreview) {
@@ -1187,17 +1236,21 @@ function initScrollAnimations() {
 function initDotGlow() {
     const canvas = document.getElementById('dot-glow-canvas');
     if (!canvas) return;
+    if ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches) {
+        canvas.style.display = 'none';
+        return;
+    }
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     let width = 0;
     let height = 0;
-
     let mouseX = -9999;
     let mouseY = -9999;
     let targetMouseX = -9999;
     let targetMouseY = -9999;
+    let dotRafId = null;
 
     function resize() {
         width = canvas.width = window.innerWidth;
@@ -1206,24 +1259,14 @@ function initDotGlow() {
     window.addEventListener('resize', resize);
     resize();
 
-    window.addEventListener('mousemove', (e) => {
-        targetMouseX = e.clientX;
-        targetMouseY = e.clientY;
-    });
-
-    window.addEventListener('mouseleave', () => {
-        targetMouseX = -9999;
-        targetMouseY = -9999;
-    });
-
     const SPACING = 32;
     const RADIUS = 140;
 
     function render() {
         ctx.clearRect(0, 0, width, height);
 
-        mouseX += (targetMouseX - mouseX) * 0.15;
-        mouseY += (targetMouseY - mouseY) * 0.15;
+        mouseX += (targetMouseX - mouseX) * 0.18;
+        mouseY += (targetMouseY - mouseY) * 0.18;
 
         if (mouseX > -100 && mouseX < width + 100 && mouseY > -100 && mouseY < height + 100) {
             const startX = Math.max(0, Math.floor((mouseX - RADIUS) / SPACING) * SPACING);
@@ -1251,9 +1294,26 @@ function initDotGlow() {
             }
         }
 
-        requestAnimationFrame(render);
+        if (Math.abs(targetMouseX - mouseX) > 0.5 || Math.abs(targetMouseY - mouseY) > 0.5) {
+            dotRafId = requestAnimationFrame(render);
+        } else {
+            dotRafId = null;
+        }
     }
-    requestAnimationFrame(render);
+
+    window.addEventListener('mousemove', (e) => {
+        targetMouseX = e.clientX;
+        targetMouseY = e.clientY;
+        if (!dotRafId) dotRafId = requestAnimationFrame(render);
+    }, { passive: true });
+
+    window.addEventListener('mouseleave', () => {
+        targetMouseX = -9999;
+        targetMouseY = -9999;
+        mouseX = -9999;
+        mouseY = -9999;
+        ctx.clearRect(0, 0, width, height);
+    });
 }
 
 /**

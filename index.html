@@ -29,12 +29,12 @@
     <header class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-hairline">
         <div class="max-w-[1200px] mx-auto px-4 md:px-8 h-14 flex items-center justify-between font-mono text-xs">
             <!-- Brand Logo / Title (Click to Scroll Main) -->
-            <button data-nav="section-01" class="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity">
-                <span class="font-sans font-black tracking-wider text-white text-base uppercase">CHAYEIN</span>
+            <button data-nav="section-01" class="flex items-center gap-2 sm:gap-3 cursor-pointer hover:opacity-80 transition-opacity shrink-0">
+                <span class="font-sans font-black tracking-wider text-white text-sm sm:text-base uppercase">CHAYEIN</span>
             </button>
 
             <!-- Navigation Links (MAIN -> WORKS -> EXPERTISE) -->
-            <nav class="flex items-center gap-1 sm:gap-2" id="top-nav-menu">
+            <nav class="flex items-center gap-0.5 sm:gap-2 shrink-0" id="top-nav-menu">
                 <button data-nav="section-01" class="top-nav-btn active">MAIN</button>
                 <button data-nav="section-02" class="top-nav-btn">WORKS</button>
                 <button data-nav="section-03" class="top-nav-btn">EXPERTISE</button>
@@ -65,13 +65,15 @@
     <!-- 01. MAIN PAGE (HERO - FULL VIEWPORT WIDTH SO CIRCLE CROPS AT REAL SCREEN EDGE) -->
     <section id="section-01" class="full-page-section border-b border-hairline animate-on-scroll justify-between relative overflow-hidden pt-14 pb-6 w-full">
         
-        <!-- Background Massive Circular Video Container (Positioned relative to full 100vw viewport) -->
-        <div class="absolute -right-[15vw] sm:-right-[18vw] md:-right-[22vw] top-1/2 -translate-y-1/2 h-[90vh] w-[90vh] sm:h-[96vh] sm:w-[96vh] aspect-square z-0 overflow-hidden rounded-full border border-white/10 shadow-[0_0_120px_rgba(0,0,0,0.9)]">
-            <video id="hero-video" src="/hero_showreel.mp4" poster="/cover_sh.gif" autoplay loop muted playsinline class="w-full h-full object-cover">
+        <!-- Background Massive Circular Video Container (Contained cleanly across desktop & mobile) -->
+        <div class="pointer-events-none absolute -right-[24vw] sm:-right-[16vw] lg:-right-[10vw] top-1/2 -translate-y-1/2 w-[88vw] h-[88vw] max-w-[680px] max-h-[680px] lg:w-[min(82vh,760px)] lg:h-[min(82vh,760px)] aspect-square z-0 overflow-hidden rounded-full border border-white/10 shadow-[0_0_120px_rgba(0,0,0,0.9)] bg-[#0a0a0a]">
+            <video id="hero-video" src="/hero_showreel.mp4" preload="metadata" autoplay loop muted playsinline class="w-full h-full object-cover">
             </video>
-            <!-- Soft Vignette overlay -->
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/90 via-[#0a0a0a]/20 to-transparent pointer-events-none"></div>
+            <!-- Protective Contrast Scrim -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/95 via-[#0a0a0a]/45 to-transparent pointer-events-none"></div>
         </div>
+        <!-- Mobile / Left Text Readability Scrim -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/85 via-[#0a0a0a]/30 to-transparent pointer-events-none z-[1]"></div>
 
         <!-- 1200px Centered Content Container for Text Alignment -->
         <div class="max-w-[1200px] mx-auto px-4 md:px-8 w-full flex-1 flex flex-col justify-between relative z-10 my-auto">
@@ -130,209 +132,209 @@
             <!-- Scrollable Grid Container inside Slide -->
             <div class="my-auto w-full max-h-[66vh] overflow-y-auto no-scrollbar pr-2 pt-2 reveal-item stagger-3">
                 
-                                <!-- Tab 1: Commercial Portfolio 17 Editorial Items (Metaverse, Exhibition AI & UE5 Prioritized) -->
+                                <!-- Tab 1: Commercial Portfolio 17 Editorial Items (Prioritized for AI Builder & AI Video Creator, Unified Tags: Ai / Motion / XR) -->
                 <div id="portfolio-grid-commercial" class="editorial-project-list">
 
-                    <!-- 1. [NEW] 신화갤러리 Ai 미디어아트(오픈예정) -->
-                    <div class="editorial-item group" data-project="shinhwa" data-preview="/projects/shinhwa_main.jpg">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-emerald-400 border border-emerald-400/40 px-1 py-0.5 rounded tracking-wide">Ai</span>
-                            <h3 class="item-title">신화갤러리 Ai 미디어아트(오픈예정)</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2026.07 (Exhibition)</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 2. [NEW] POG 보행 안전 평가 시뮬레이터 (3-Channel) -->
-                    <div class="editorial-item group" data-project="pog" data-preview="/projects/pog_main.jpg">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-purple-400 border border-purple-400/40 px-1 py-0.5 rounded tracking-wide">UE5</span>
-                            <h3 class="item-title">POG 보행 안전 평가 시뮬레이터 (3-Channel)</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2026.02 (Unreal Engine 5)</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 3. 2025 스마트라이프위크 - VR로 만나는 미래의 일상 (Physical AI Robot HMD) -->
-                    <div class="editorial-item group" data-project="slw-robot" data-preview="/projects/slw_robot_main.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-pink-400 border border-pink-400/40 px-1 py-0.5 rounded tracking-wide">VR/AI</span>
-                            <h3 class="item-title">2025 스마트라이프위크(SLW) - VR로 만나는 미래의 일상</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2025 (Physical AI)</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 2. Xroo (ELYPECS) 랜딩페이지 2D 모션 -->
-                    <div class="editorial-item group" data-project="elypecs-landing" data-preview="/projects/elypecs_landing_main.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-sky-400 border border-sky-400/40 px-1 py-0.5 rounded tracking-wide">META</span>
-                            <h3 class="item-title">Xroo (ELYPECS) 메타버스 공간 솔루션 랜딩</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2023 (xroo.io)</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 3. Xroo (ELYPECS) 비즈니스센터 인트로 -->
-                    <div class="editorial-item group" data-project="elypecs-bs" data-preview="/projects/elypecs_bs_intro1.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-sky-400 border border-sky-400/40 px-1 py-0.5 rounded tracking-wide">META</span>
-                            <h3 class="item-title">Xroo (ELYPECS) 비즈니스센터 메타버스 인트로</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2023</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 4. SCUBE LAB Online Showroom -->
-                    <div class="editorial-item group" data-project="scube" data-preview="/projects/scube_main.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-amber-400 border border-amber-400/40 px-1 py-0.5 rounded tracking-wide">XR</span>
-                            <h3 class="item-title">SCUBE LAB Online Showroom</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2024</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 5. RAEMIAN 송도역 센트리폴 (3D Architecture) -->
-                    <div class="editorial-item group" data-project="raemian" data-preview="/projects/raemian_still_1.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-purple-400 border border-purple-400/40 px-1 py-0.5 rounded tracking-wide">3D</span>
-                            <h3 class="item-title">RAEMIAN 송도역 센트리폴 3D 가상 주거공간</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2024</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 6. XR옥외광고 제휴사업 -->
-                    <div class="editorial-item group" data-project="xr" data-preview="/projects/xr_ooh_1.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-amber-400 border border-amber-400/40 px-1 py-0.5 rounded tracking-wide">XR</span>
-                            <h3 class="item-title">XR 옥외광고 제휴사업</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2024</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 7. 국립생태원 멸종위기종 Ai 아나몰픽 -->
+                    <!-- 1. 국립생태원 멸종위기종 Ai 아나몰픽 -->
                     <div class="editorial-item group" data-project="endangered" data-preview="/projects/endangered_still_main.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-emerald-400 border border-emerald-400/40 px-1 py-0.5 rounded tracking-wide">Ai</span>
-                            <h3 class="item-title">국립생태원 멸종위기종 Ai 아나몰픽 미디어아트</h3>
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-emerald-400 border border-emerald-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Ai</span>
+                            <h3 class="item-title truncate">국립생태원 멸종위기종 Ai 아나몰픽 미디어아트</h3>
                         </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2026.01</span>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2026.01</span>
                             <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
                         </div>
                     </div>
 
-                    <!-- 8. TRY GALAXY 온라인 방탈출 -->
-                    <div class="editorial-item group" data-project="trygalaxy" data-preview="/projects/trygalaxy_main.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-cyan-400 border border-cyan-400/40 px-1 py-0.5 rounded tracking-wide">INT</span>
-                            <h3 class="item-title">TRY GALAXY 인터랙티브 온라인 방탈출</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2024</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 9. SH형 미래주거모델 특화영상 -->
-                    <div class="editorial-item group" data-project="sh" data-preview="/projects/sh_senior_1.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-emerald-400 border border-emerald-400/40 px-1 py-0.5 rounded tracking-wide">Ai</span>
-                            <h3 class="item-title">SH형 미래주거모델 가상공간 특화영상</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2026.08</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 10. KT&G 릴 미니멀리움 마곡 미디어아트 -->
-                    <div class="editorial-item group" data-project="ktg" data-preview="/projects/ktg_custom_1.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-emerald-400 border border-emerald-400/40 px-1 py-0.5 rounded tracking-wide">Ai</span>
-                            <h3 class="item-title">KT&G 릴 미니멀리움 마곡 미디어아트</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2026.07</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 11. CLOCK GEAR SYMPHONY -->
-                    <div class="editorial-item group" data-project="clock" data-preview="/projects/clock_main.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-purple-400 border border-purple-400/40 px-1 py-0.5 rounded tracking-wide">3D</span>
-                            <h3 class="item-title">CLOCK GEAR SYMPHONY</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2025</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 12. Pepsi Online Pop-up -->
-                    <div class="editorial-item group" data-project="pepsi" data-preview="/projects/pepsi_custom_2.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-purple-400 border border-purple-400/40 px-1 py-0.5 rounded tracking-wide">3D</span>
-                            <h3 class="item-title">Pepsi Online Pop-up</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2024</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 13. MBC 'PD가 사라졌다' OUTRO -->
-                    <div class="editorial-item group" data-project="mbc" data-preview="/projects/MBC-PD%EA%B0%80%EC%82%AC%EB%9D%BC%EC%A7%84-02.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-purple-400 border border-purple-400/40 px-1 py-0.5 rounded tracking-wide">3D</span>
-                            <h3 class="item-title">MBC 'PD가 사라졌다' OUTRO</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2024</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 14. SUMMER ROOM -->
-                    <div class="editorial-item group" data-project="summerroom" data-preview="/projects/summerroom_thumb_1.jpg">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-purple-400 border border-purple-400/40 px-1 py-0.5 rounded tracking-wide">3D</span>
-                            <h3 class="item-title">SUMMER ROOM</h3>
-                        </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2024</span>
-                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
-                        </div>
-                    </div>
-
-                    <!-- 15. Ai MEDIA ART [ MEDIA CALENDAR ] -->
+                    <!-- 2. Ai MEDIA ART [ MEDIA CALENDAR ] -->
                     <div class="editorial-item group" data-project="mediacalendar" data-preview="/projects/mediacalendar_1.png">
-                        <div class="flex items-center gap-3 sm:gap-4">
-                            <span class="text-[10px] font-mono min-w-[32px] text-center text-emerald-400 border border-emerald-400/40 px-1 py-0.5 rounded tracking-wide">Ai</span>
-                            <h3 class="item-title">Ai MEDIA ART [ MEDIA CALENDAR ]</h3>
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-emerald-400 border border-emerald-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Ai</span>
+                            <h3 class="item-title truncate">Ai MEDIA ART [ MEDIA CALENDAR ]</h3>
                         </div>
-                        <div class="flex items-center gap-3 font-mono text-xs">
-                            <span class="text-ink-subtle hidden sm:inline">2024</span>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2025.06</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. KT&G 릴 미니멀리움 마곡 미디어아트 -->
+                    <div class="editorial-item group" data-project="ktg" data-preview="/projects/ktg_custom_1.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-emerald-400 border border-emerald-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Ai</span>
+                            <h3 class="item-title truncate">KT&G 릴 미니멀리움 마곡 미디어아트</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2026.07</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. SH형 미래주거모델 가상공간 특화영상 -->
+                    <div class="editorial-item group" data-project="sh" data-preview="/projects/sh_senior_1.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-emerald-400 border border-emerald-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Ai</span>
+                            <h3 class="item-title truncate">SH형 미래주거모델 가상공간 특화영상</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2026.08</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. 신화갤러리 Ai 미디어아트 (14종) -->
+                    <div class="editorial-item group" data-project="shinhwa" data-preview="/projects/shinhwa_final_hall.jpg">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-emerald-400 border border-emerald-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Ai</span>
+                            <h3 class="item-title truncate">신화갤러리 Ai 미디어아트 (14종)</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2026.11</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. TRY GALAXY 온라인 방탈출 -->
+                    <div class="editorial-item group" data-project="trygalaxy" data-preview="/projects/trygalaxy_main.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-sky-400 border border-sky-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Motion</span>
+                            <h3 class="item-title truncate">TRY GALAXY 온라인 방탈출</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2025.07</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 7. Pepsi Online Pop-up -->
+                    <div class="editorial-item group" data-project="pepsi" data-preview="/projects/pepsi_custom_2.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-sky-400 border border-sky-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Motion</span>
+                            <h3 class="item-title truncate">Pepsi Online Pop-up</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2024.08</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 8. MBC 'PD가 사라졌다' OUTRO -->
+                    <div class="editorial-item group" data-project="mbc" data-preview="/projects/mbc_pd_thumb.jpg">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-sky-400 border border-sky-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Motion</span>
+                            <h3 class="item-title truncate">MBC 'PD가 사라졌다' OUTRO</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2024.02</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 9. RAEMIAN 송도역 센트리폴 -->
+                    <div class="editorial-item group" data-project="raemian" data-preview="/projects/raemian_still_1.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-sky-400 border border-sky-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Motion</span>
+                            <h3 class="item-title truncate">RAEMIAN 송도역 센트리폴</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2024</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 10. SCUBE LAB Online Showroom (체험형 XR) -->
+                    <div class="editorial-item group" data-project="scube" data-preview="/projects/scube_main.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-amber-400 border border-amber-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">XR</span>
+                            <h3 class="item-title truncate">SCUBE LAB Online Showroom</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2024.07</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 11. 2025 스마트라이프위크(SLW) - VR로 만나는 미래의 일상 (체험형 XR) -->
+                    <div class="editorial-item group" data-project="slw-robot" data-preview="/projects/slw_kmj_booth.jpg">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-amber-400 border border-amber-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">XR</span>
+                            <h3 class="item-title truncate">2025 스마트라이프위크(SLW) - VR로 만나는 미래의 일상</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2025.10</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 12. XR 옥외광고 제휴사업 -->
+                    <div class="editorial-item group" data-project="xr" data-preview="/projects/xr_ooh_1.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-amber-400 border border-amber-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">XR</span>
+                            <h3 class="item-title truncate">XR 옥외광고 제휴사업</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2024</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 13. POG 보행 안전 평가 시뮬레이터 (UE5 3-Channel) -->
+                    <div class="editorial-item group" data-project="pog" data-preview="/projects/pog_still_1.jpg">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-amber-400 border border-amber-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">XR</span>
+                            <h3 class="item-title truncate">POG 보행 안전 평가 시뮬레이터 (UE5 3-Channel)</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2026.02</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 14. Xroo (ELYPECS) 메타버스 공간 솔루션 랜딩 -->
+                    <div class="editorial-item group" data-project="elypecs-landing" data-preview="/projects/elypecs_landing_main.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-sky-400 border border-sky-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Motion</span>
+                            <h3 class="item-title truncate">Xroo (ELYPECS) 메타버스 공간 솔루션 랜딩</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2023.11</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 15. Xroo (ELYPECS) 비즈니스센터 메타버스 인트로 -->
+                    <div class="editorial-item group" data-project="elypecs-bs" data-preview="/projects/elypecs_bs_thumb_end.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-sky-400 border border-sky-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Motion</span>
+                            <h3 class="item-title truncate">Xroo (ELYPECS) 비즈니스센터 메타버스 인트로</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2024.04</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 16. Clock Gear Symphony -->
+                    <div class="editorial-item group" data-project="clock" data-preview="/projects/clock_main.png">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-sky-400 border border-sky-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Motion</span>
+                            <h3 class="item-title truncate">Clock Gear Symphony</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2025</span>
+                            <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
+                        </div>
+                    </div>
+
+                    <!-- 17. SUMMER ROOM -->
+                    <div class="editorial-item group" data-project="summerroom" data-preview="/projects/summerroom_thumb_1.jpg">
+                        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <span class="text-[10px] font-mono min-w-[54px] text-center text-sky-400 border border-sky-400/40 px-1.5 py-0.5 rounded tracking-wide shrink-0">Motion</span>
+                            <h3 class="item-title truncate">SUMMER ROOM</h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs shrink-0 pl-2">
+                            <span class="text-ink-subtle">2024</span>
                             <span class="text-white group-hover:translate-x-1 transition-transform">↗</span>
                         </div>
                     </div>
@@ -419,10 +421,10 @@
                             </p>
                         </div>
                         <div class="pt-3 border-t border-hairline/60 flex justify-between items-center">
-                            <span class="font-mono text-[10px] text-ink-subtle">chayein-portfolio.vercel.app</span>
-                            <a href="https://chayein-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 bg-white text-black font-mono text-xs font-bold rounded hover:bg-ink-muted transition-colors inline-flex items-center gap-1.5 shadow-md">
-                                <span>🌐 Live Web ↗</span>
-                            </a>
+                            <span class="font-mono text-[10px] text-ink-subtle">Vite CMS · Vercel CI/CD</span>
+                            <button type="button" onclick="document.querySelector('[data-tab=commercial]')?.click()" class="px-3.5 py-1.5 bg-white text-black font-mono text-xs font-bold rounded hover:bg-ink-muted transition-colors inline-flex items-center gap-1.5 shadow-md cursor-pointer">
+                                <span>View Archive ↑</span>
+                            </button>
                         </div>
                     </div>
 
@@ -504,7 +506,7 @@
                 <div class="lg:col-span-6 bg-surface-1 border border-hairline rounded-xl p-5 sm:p-6 flex flex-col justify-start space-y-3">
                     <div class="flex items-center justify-between border-b border-hairline pb-3">
                         <span class="font-mono text-xs text-white font-bold">TOOL STACK</span>
-                        <span class="font-mono text-[10px] text-ink-subtle">14 CORE TOOLS</span>
+                        <span class="font-mono text-[10px] text-ink-subtle">13 CORE TOOLS</span>
                     </div>
                     
                     <!-- Sequential Vivid Pop Color Tags (Grouped by Category Color) -->
@@ -512,13 +514,11 @@
                         <!-- 3D & Spatial -->
                         <span class="pop-tag pop-tag-citric">Unreal Engine 5</span>
                         <span class="pop-tag pop-tag-citric">Blender</span>
-                        <span class="pop-tag pop-tag-citric">HMD (VR)</span>
                         
-                        <!-- Motion & Audio -->
+                        <!-- Motion & Edit -->
                         <span class="pop-tag pop-tag-aquamarine">After Effects</span>
                         <span class="pop-tag pop-tag-aquamarine">Premiere Pro</span>
                         <span class="pop-tag pop-tag-aquamarine">DaVinci Resolve</span>
-                        <span class="pop-tag pop-tag-aquamarine">DSP Audio Mastering</span>
                         
                         <!-- Generative & Pipeline -->
                         <span class="pop-tag pop-tag-fushia">ComfyUI</span>
@@ -701,7 +701,7 @@
     </div>
 
     <!-- Floating Project Image Preview for Editorial List -->
-    <div id="floating-project-preview"><img id="floating-preview-img" src="" alt="Preview"></div>
+    <div id="floating-project-preview"><img id="floating-preview-img" src="" alt="Project Preview" loading="lazy"></div>
 
     <!-- Core Script -->
     <script type="module" src="/main.js"></script>

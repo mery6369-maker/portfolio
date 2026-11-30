@@ -29,6 +29,7 @@
     letter-spacing: -0.03em;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
+    overflow-x: clip;
   }
 }
 
@@ -70,6 +71,18 @@
 #custom-cursor.active {
   background-color: rgba(255, 255, 255, 1);
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+body.modal-open #custom-cursor {
+  opacity: 0 !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  #custom-cursor,
+  #floating-project-preview,
+  #dot-glow-canvas {
+    display: none !important;
+  }
 }
 
 /* High-Contrast Prominent Tab Switcher Buttons */
@@ -136,6 +149,12 @@
 
 /* Mobile Responsive Typography & Layout Enhancements */
 @media (max-width: 640px) {
+  .top-nav-btn {
+    padding: 6px 6px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+  }
+
   /* Prevent awkward line breaks and text overflow */
   h1, h2, h3 {
     word-break: keep-all;
