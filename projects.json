@@ -94,7 +94,7 @@
     "year": "2026.01",
     "category": "AI Anamorphic / 3D Art",
     "roles": "1인 총괄 100% (시야각 왜곡 계산, AI 비디오 생성, 후반 합성)",
-    "tools": "Blender 3D, Runway Gen-3, Google Veo, After Effects, Photoshop, Topaz Video AI",
+    "tools": "Blender 3D, Runway, Google Veo, After Effects, Photoshop, Topaz Video AI",
     "img": "/projects/endangered_still_main.png",
     "portfolioUrl": "https://chayein.myportfolio.com/endangered-species",
     "youtubeLinks": [
@@ -103,7 +103,7 @@
         "url": "https://youtu.be/luq9wjWr4YA"
       }
     ],
-    "desc": "국립생태원 옥외 전광판을 위해 제작된 평면형 아나몰픽 미디어아트입니다. Blender로 관람객 시야각 착시 왜곡을 정밀 역계산하고, Runway Gen-3 및 Veo를 연동하여 멸종위기 야생생물의 생동감 넘치는 입체 모션을 실사급으로 구현하였습니다. 실사로 담기 어려운 멸종위기종 생물을 AI로 담아내어 실사의 한계를 극복하였습니다.",
+    "desc": "국립생태원 옥외 전광판을 위해 제작된 평면형 아나몰픽 미디어아트입니다. Blender로 관람객 시야각 착시 왜곡을 정밀 역계산하고, Runway 및 Veo를 연동하여 멸종위기 야생생물의 생동감 넘치는 입체 모션을 실사급으로 구현하였습니다. 실사로 담기 어려운 멸종위기종 생물을 AI로 담아내어 실사의 한계를 극복하였습니다.",
     "gallery": [
       "/projects/Still_01_1791747640349.png",
       "/projects/Still_02_1791747640536.png",
@@ -116,7 +116,7 @@
       "target": "국립생태원 방문객 대상, 멸종위기종 보호 메시지를 전달하는 3D 입체 착시 아나몰픽 미디어아트",
       "role": "1인 총괄 100% (시야각 왜곡 계산, AI 비디오 생성, 후반 합성)",
       "process": "Blender 3D 카메라 가이드 제작 ➔ 멸종위기종 생물 특성 및 서식지 정보 학습 ➔ 학습 데이터 기반 이미지 생성 및 리터칭 ➔ I2V 영상 생성 ➔ 최종 2D 디자인 추가 및 컴포지팅",
-      "tools": "Blender 3D, Runway Gen-3, Google Veo, After Effects, Photoshop, Topaz Video AI",
+      "tools": "Blender 3D, Runway, Google Veo, After Effects, Photoshop, Topaz Video AI",
       "aiScope": "사실적인 멸종위기종 동물 데이터 학습 및 이미지&비디오생성. 비디오 업스케일링. 3D 카메라 가이드를 결합해 AI 특유의 형태 왜곡 방지",
       "result": "대형 옥외 LED 전광판 아나몰픽 미디어아트 영상 (지정 시야각 무왜곡 송출)"
     }
@@ -127,7 +127,7 @@
     "year": "2025.06",
     "category": "Ai · Media Art / Motion",
     "roles": "AI 아트 디렉팅, 모션 디자인 & 편집 (13종 전담 100%)",
-    "tools": "Midjourney v6, Runway Gen-2, Suno AI, After Effects, Photoshop",
+    "tools": "Midjourney, Runway, Suno AI, After Effects, Photoshop",
     "img": "/projects/mediacalendar_1.png",
     "portfolioUrl": "https://chayein.myportfolio.com/mediacalendar",
     "youtubeLinks": [
@@ -146,7 +146,7 @@
       "target": "도심 보행자 및 옥외 전광판 시청자 대상, 계절별 테마를 담은 구독형 옥외 미디어아트 콘텐츠",
       "role": "AI 아트 디렉팅, 모션 디자인 & 편집 (13종 전담 100%)",
       "process": "월별 이벤트를 통해 컨셉 및 키비주얼 도출 ➔ I2V 영상 생성 ➔ Suno 음원 생성 ➔ 최종 편집(Loop)",
-      "tools": "Midjourney v6, Runway Gen-2, Suno AI, After Effects, Photoshop",
+      "tools": "Midjourney, Runway, Suno AI, After Effects, Photoshop",
       "aiScope": "초기 비주얼 룩 개발(Midjourney), 생성형 비디오 모션(Runway) 전방위 파이프라인 적용",
       "result": "도심 옥외 대형 미디어아트 13편 시리즈 공식 온에어"
     }
@@ -314,7 +314,7 @@
     "year": "2026.08",
     "category": "AI Video / Motion Graphics",
     "roles": "스토리보드 기획, AI 파이프라인 구축, 이미지·영상 제작, 인포그래픽 모션 편집",
-    "tools": "Gemini 2.0, Magnific AI, Unreal Engine 5, After Effects, Topaz",
+    "tools": "Gemini 2.0, Manus, Magnific AI, Google AI Studio, Topaz Video AI, Unreal Engine 5, After Effects",
     "img": "/projects/sh_senior_1.png",
     "videoSrc": "",
     "youtubeLinks": [
@@ -335,9 +335,9 @@
     "specs": {
       "target": "SH공공주택 입주 예정자(고령·양육가구) 대상, 미래 스마트단지 주거 솔루션 직관적 홍보",
       "role": "스토리보드 기획, AI 파이프라인 구축, 이미지·영상 제작, 인포그래픽 모션 편집",
-      "process": "SH도시공사의 방대한 미래 계획 파일 학습(AI) ➔ 중요도에 따라 2가지 영상 콘티 제작(고령/양육) ➔ TTS 보이스 내레이션 생성 ➔ UE5 공간 이미지 촬영 및 Inpaint로 각 씬별 이미지 생성 ➔ I2V 비디오 생성 ➔ 영상 업스케일 ➔ 최종 편집",
-      "tools": "Gemini 2.0, Magnific AI, Unreal Engine 5, After Effects, Topaz",
-      "aiScope": "Gemini/Manus를 활용한 씬 콘티 시나리오 추출, Magnific 고해상도 이미지 및 비디오 생성, TTS 생성",
+      "process": "SH도시공사의 방대한 미래 계획 파일 학습(AI) ➔ 중요도에 따라 2가지 영상 콘티 제작(고령/양육) ➔ Google AI Studio(TTS) 보이스 내레이션 생성 ➔ UE5 공간 이미지 촬영 및 Inpaint로 각 씬별 이미지 생성 ➔ Magnific I2V 비디오 생성 ➔ 영상 업스케일 ➔ 최종 편집",
+      "tools": "Gemini 2.0, Manus, Magnific AI, Google AI Studio, Topaz Video AI, Unreal Engine 5, After Effects",
+      "aiScope": "Gemini/Manus를 활용한 씬 콘티 시나리오 추출, Magnific 고해상도 이미지 및 비디오(I2V) 생성, Google AI Studio(TTS) 내레이션 생성",
       "result": "SH공사 공식 미래주거 솔루션 메타버스관 및 정책 홍보 영상"
     }
   },
@@ -458,7 +458,7 @@
     "year": "2026.07 - 2026.11",
     "category": "Ai · Media Art / Museum Spatial Projection",
     "roles": "14종 미디어 영상 제작 참여 (전시 미디어아트 컨셉 기획, 생성형 AI 에셋 제작, 대형 멀티프로젝션 합성·루프 파이프라인 설계)",
-    "tools": "Generative AI (Image/Video), After Effects, Photoshop, Multi-Projection Mapping",
+    "tools": "Claude, Higgsfield, Topaz Video AI, Blender, After Effects, Photoshop",
     "img": "/projects/shinhwa_final_hall.jpg",
     "portfolioUrl": "https://www.instagram.com/p/DftmneLMQ1O/",
     "youtubeLinks": [],
@@ -474,7 +474,7 @@
       "target": "제주 신화갤러리 방문객 대상, 소장 유물이 주인공이 되고 미디어가 조연으로 받쳐주는 14종 몰입형 전시 환경 연출",
       "role": "14종 미디어 영상 제작 참여 (1F·B1 전시존 미디어아트 기획, 생성형 AI 기반 키비주얼·에셋 제작, 대형 다면 프로젝션 합성 및 루프 설계)",
       "process": "유물·전시동선 분석('유물이 주인공, 미디어는 조연') ➔ 14종 존별 키비주얼·팔레트 설계 ➔ 생성형 AI 에셋 큐레이션 ➔ 초고해상도 3분할(9,754×1,080) AE 레이어 합성 및 100초 심리스 루프 구축",
-      "tools": "Generative AI (Image/Video), After Effects, Photoshop, Multi-Projection Mapping",
+      "tools": "Claude, Higgsfield, Topaz Video AI, Blender, After Effects, Photoshop",
       "aiScope": "고미술 유물 모티프(산수·운학·매화·달항아리 등)의 회화·포토리얼 AI 에셋 생성 및 실물 유물 무변형 합성",
       "result": "제주 신화갤러리(서귀포시 안덕면) 전관 정식 개관 및 14종 실감 미디어아트 상설 전시 가동 (공식 인스타그램 @shinhwagallery)"
     }
